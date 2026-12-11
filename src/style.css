@@ -102,6 +102,14 @@ body { background: radial-gradient(900px 600px at 12% -10%, rgba(42, 166, 196, 0
 @keyframes ring { 0% { opacity: 1; transform: scale(0.2); } 100% { opacity: 0; transform: scale(2.4); } }
 @keyframes blast { 0% { opacity: 1; transform: scale(0.3); } 35% { opacity: 1; transform: scale(2.2); } 100% { opacity: 0; transform: scale(3); } }
 @keyframes spark { to { transform: translate(var(--x), var(--y)) scale(0.2); opacity: 0; } }
+.pop { position: absolute; width: 10%; height: 10%; z-index: 5; pointer-events: none; display: flex; align-items: center; justify-content: center; white-space: nowrap; font-weight: 900; font-size: 15px; color: #d8f6ff; text-shadow: 0 0 6px #000, 0 2px 4px #000; animation: pop 0.9s ease-out forwards; }
+.pop.hit { font-size: 22px; color: #fff1b8; text-shadow: 0 0 10px #ff6a2e, 0 2px 4px #000; }
+.pop.left { justify-content: flex-start; }
+.pop.right { justify-content: flex-end; }
+.pop.under { --from: 70%; --to: 130%; }
+@keyframes pop { 0% { opacity: 0; transform: translateY(var(--from, -40%)) scale(0.6); } 20% { opacity: 1; transform: translateY(var(--to, -95%)) scale(1.15); } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--to, -95%)); } }
+.status[data-tone='hit'] { border-color: #ffb03a; box-shadow: 0 0 22px rgba(255, 150, 60, 0.45); color: #fff1b8; }
+.status[data-tone='bad'] { border-color: #ff5a4d; box-shadow: 0 0 22px rgba(255, 70, 50, 0.45); color: #ffc2b6; }
 .shake { animation: shake 0.35s; }
 .quake { animation: quake 0.65s; }
 @keyframes shake { 20% { transform: translate(-4px, 2px); } 45% { transform: translate(4px, -2px); } 70% { transform: translate(-2px, 1px); } }
@@ -140,4 +148,23 @@ body { background: radial-gradient(900px 600px at 12% -10%, rgba(42, 166, 196, 0
   #setup > :not(.sea-wrap) { grid-column: 2; width: 100%; }
   #setup .btn { padding-block: 9px; }
   .blurb { min-height: 0; }
+}
+
+/* short upright phones (down to 320x568): tighter spacing, your own sea sits beside its label */
+@media (orientation: portrait) and (max-height: 700px) and (max-width: 819px) {
+  .app { gap: 6px; padding-block: 6px; }
+  .screen { gap: 6px; }
+  .btn-sm { min-height: 36px; padding: 5px 14px; }
+  .status { min-height: 32px; padding: 4px 12px; font-size: 13px; }
+  .boards { gap: 6px; }
+  .side-board.enemy { width: min(100%, calc(100dvh - 318px)); }
+  .side-board.own { width: min(100%, 320px); flex-direction: row-reverse; justify-content: center; align-items: center; gap: 14px; }
+  .own .sea { width: 128px; flex: none; }
+  .own .board-head { flex-direction: column; align-items: flex-start; }
+  .after .btn { padding-block: 10px; }
+  .lead { font-size: 13px; }
+  .sea-wrap { width: min(100%, calc(100dvh - 322px)); }
+  #setup .btn { padding-block: 9px; }
+  .seg button { padding-block: 8px; }
+  .blurb { font-size: 12px; min-height: 2.7em; }
 }

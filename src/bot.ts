@@ -62,17 +62,15 @@ export function chooseShot(view: View, level: Level, rng: Rng = Math.random): nu
   const near = [...new Set(hits.flatMap(i => neighbours(view, i)))];
 
   if (level === 'easy') {
-    // fires anywhere, and only sometimes remembers to follow up a hit
-    if (near.length && rng() < 0.5) return pick(near, rng);
+    // fires anywhere, and only now and then remembers to follow up a hit
+    if (near.length && rng() < 0.25) return pick(near, rng);
     return pick(open, rng);
   }
   if (level === 'normal') {
     const ends = lineEnds(view, hits);
     if (ends.length) return pick(ends, rng);
     if (near.length) return pick(near, rng);
-    // search on a checkerboard: every ship is at least two long
-    const checker = open.filter(i => { const [r, c] = rc(i); return (r + c) % 2 === 0; });
-    return pick(checker.length ? checker : open, rng);
+    return pick(open, rng); // no search pattern: that edge belongs to Hard
   }
   const score = density(view);
   const top = Math.max(...open.map(i => score[i]));

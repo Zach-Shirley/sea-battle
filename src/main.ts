@@ -12,8 +12,8 @@ const LETTERS = 'ABCDEFGHIJ';
 const cellName = (i: number) => `${LETTERS[i % SIZE]}${Math.floor(i / SIZE) + 1}`;
 const LEVEL_NAME: Record<Level, string> = { easy: 'Easy', normal: 'Normal', hard: 'Hard' };
 const BLURB: Record<Opp, string> = {
-  easy: 'Fires mostly at random and often forgets a ship it has hit.',
-  normal: 'Searches in a pattern and finishes off whatever it hits.',
+  easy: 'Fires at random and usually forgets a ship it has hit.',
+  normal: 'Fires at random until it hits, then finishes that ship off.',
   hard: 'Works out where your ships can still be and aims there.',
   friend: 'Two people, one device. A cover screen hides each fleet.',
 };
@@ -252,6 +252,9 @@ function renderBattle() {
   $('enemy-pips').innerHTML = pips(foe);
   $('own-pips').innerHTML = pips(me);
   $('status').textContent = statusText();
+  // colour the status line when the shot it reports landed: warm if it was yours, red if it was the bot's
+  const reported = L && L.kind !== 'miss' && !over ? (two() || L.by === 0 ? 'hit' : 'bad') : '';
+  $('status').dataset.tone = reported;
   const myTurn = !over && !awaitingPass && g.turn === viewer;
   $('enemy-side').classList.toggle('active', myTurn);
   $('own-side').classList.toggle('active', !over && !two() && g.turn === 1);
@@ -274,10 +277,20 @@ function startBattle() {
 function effect(board: HTMLElement, cell: number, kind: ShotResult['kind']) {
   const fx = document.createElement('div');
   fx.className = `fx ${kind}`;
-  fx.style.left = `${(cell % SIZE) * 10}%`; fx.style.top = `${Math.floor(cell / SIZE) * 10}%`;
+  const col = cell % SIZE, row = Math.floor(cell / SIZE);
+  fx.style.left = `${col * 10}%`; fx.style.top = `${row * 10}%`;
   fx.innerHTML = '<b></b><b></b>' + (kind === 'miss' ? '' : '<s></s>'.repeat(8));
   board.appendChild(fx);
   setTimeout(() => fx.remove(), 1100);
+  if (kind !== 'sunk') { // a sinking gets the big banner instead
+    const word = document.createElement('div');
+    word.className = `pop ${kind}${row === 0 ? ' under' : ''}${col === 0 ? ' left' : col === SIZE - 1 ? ' right' : ''}`;
+    word.textContent = kind === 'hit' ? 'Hit!' : 'Miss';
+    word.style.left = fx.style.left; word.style.top = fx.style.top;
+    word.setAttribute('aria-hidden', 'true');
+    board.appendChild(word);
+    setTimeout(() => word.remove(), 900);
+  }
   if (kind !== 'miss') {
     board.classList.remove('shake', 'quake'); void board.offsetWidth;
     board.classList.add(kind === 'sunk' ? 'quake' : 'shake');
@@ -331,9 +344,10 @@ async function botTurn() {
     return mine === gen;
   };
   renderBattle();
-  if (!(await wait(850))) return;
+  // quick after an ordinary shot; longer after you sink something, so you get to see it go down
+  if (!(await wait(S.last?.kind === 'sunk' ? 1300 : S.last?.kind === 'hit' ? 700 : 500))) return;
   shoot(chooseShot(viewOf(g.boards[0]), S.opp as Level));
-  if (!(await wait(S.last?.kind === 'sunk' ? 900 : 450))) return;
+  if (!(await wait(S.last?.kind === 'sunk' ? 800 : 200))) return;
   busy = false;
   renderBattle();
 }

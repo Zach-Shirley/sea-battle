@@ -19,8 +19,8 @@ The bots only ever see what you would: their own misses, hits and the ships they
 
 | Level | How it aims | Average shots to sink a whole fleet* |
 |---|---|---|
-| Easy | At random; follows up a hit only half the time | 68 |
-| Normal | Checkerboard search, then finishes off whatever it hits | 52 |
+| Easy | At random; follows up a hit one time in four | 77 |
+| Normal | At random until it hits, then finishes that ship off | 63 |
 | Hard | Counts every way the remaining ships could still fit | 48 |
 
 \* 300 simulated games per level in the test suite. Lower is stronger.

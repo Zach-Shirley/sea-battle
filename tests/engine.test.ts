@@ -115,7 +115,7 @@ describe('bots', () => {
     const avg = (level: Level) => { const rng = seeded(4); let n = 0; for (let i = 0; i < 300; i++) n += shotsToClear(level, rng); return n / 300; };
     const easy = avg('easy'), normal = avg('normal'), hard = avg('hard');
     console.log(`average shots to clear: easy ${easy.toFixed(1)}, normal ${normal.toFixed(1)}, hard ${hard.toFixed(1)}`);
-    expect(normal).toBeLessThan(easy - 6);
-    expect(hard).toBeLessThan(normal - 4);
+    expect(normal).toBeLessThan(easy - 10);
+    expect(hard).toBeLessThan(normal - 10);
   }, 60000);
 });
