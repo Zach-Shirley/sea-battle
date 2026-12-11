@@ -1,0 +1,7 @@
+{ "name": "Sea Battle", "short_name": "Sea Battle", "description": "Hide your fleet, then hunt the enemy's one shot at a time. Bots or pass-and-play.", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "any",
+  "background_color": "#04101a", "theme_color": "#04101a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" } ] }
